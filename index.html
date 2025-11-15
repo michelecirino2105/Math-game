@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Math Dash</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-soft: #dcfce7;
+      --border-soft: #e5e7eb;
+      --text-main: #111827;
+      --text-soft: #6b7280;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .app-header {
+      margin-bottom: 16px;
+    }
+
+    .app-header h1 {
+      font-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag {
+      font-size: 26px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      flex: 1 1 340px;
+      min-width: 0;
+    }
+
+    .settings-card {
+      max-width: 430px;
+    }
+
+    .info-card {
+      flex: 2 1 0;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .row > div {
+      flex: 1 1 0;
+      min-width: 140px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin: 12px 0 8px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #f9fafb;
+      margin-bottom: 8px;
+    }
+
+    .btn-pill {
+      padding: 6px 12px;
+      font-size: 13px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      min-width: 70px;
+    }
+
+    .btn-pill.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .difficulty-group {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .difficulty-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .difficulty-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .avatar-btn {
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: #f9fafb;
+      font-size: 22px;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.08s ease,
+        box-shadow 0.08s ease;
+    }
+
+    .avatar-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .start-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease,
+        box-shadow 0.08s ease;
+    }
+
+    .start-btn:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .start-btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .info-card ol {
+      padding-left: 20px;
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .info-card li + li {
+      margin-top: 6px;
+    }
+
+    .tip {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Race screen */
+
+    #race-screen {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .race-main-card {
+      width: 100%;
+    }
+
+    .race-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .race-header-major {
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .race-header-right {
+      display: flex;
+      gap: 18px;
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .race-header-right div span.value {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lanes-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .lane {
+      border-radius: 16px;
+      background: #f9fafb;
+      padding: 12px 12px 14px;
+    }
+
+    .lane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .lane-name {
+      font-weight: 600;
+    }
+
+    .lane-progress {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .lane-track {
+      position: relative;
+      height: 110px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-image: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.09) 1px,
+          transparent 1px
+        ),
+        linear-gradient(to bottom, #f97316 50%, #ea580c 50%);
+      background-size: 24px 100%, 100% 22px;
+      margin-bottom: 10px;
+      border: 2px solid #f97316;
+    }
+
+    .lane-track-inner {
+      position: absolute;
+      inset: 0;
+      padding-inline: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .finish-bar {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #22c55e;
+    }
+
+    .hurdle {
+      position: absolute;
+      bottom: 14px;
+      width: 7px;
+      height: 38px;
+      background: #ec4899;
+      border-radius: 999px;
+    }
+
+    .avatar {
+      position: absolute;
+      bottom: 30px;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .tap-btn {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+      transition: transform 0.05s ease, box-shadow 0.05s ease,
+        background 0.1s ease;
+    }
+
+    .tap-btn.active {
+      background: var(--accent);
+    }
+
+    .tap-btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .tap-hint {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Question card inside each lane */
+
+    .lane-question {
+      margin-top: 8px;
+    }
+
+    .modal {
+      width: 100%;
+      background: white;
+      border-radius: 18px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-header {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .modal-question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .answer-btn {
+      text-align: left;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 8px 12px;
+      font-size: 15px;
+      cursor: pointer;
+      background: #f9fafb;
+      transition: background 0.1s ease, border-color 0.1s ease,
+        transform 0.05s ease;
+    }
+
+    .answer-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .answer-btn.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+      background: #ecfdf3;
+    }
+
+    .answer-btn.correct {
+      border-color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .answer-btn.incorrect {
+      border-color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .confirm-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .feedback {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .feedback.error {
+      color: var(--danger);
+    }
+
+    /* Results */
+
+    #results-screen {
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .results-card {
+      text-align: center;
+    }
+
+    .results-header {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .results-players {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .player-result-card {
+      flex: 1 1 220px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      padding: 12px 14px;
+      background: #f9fafb;
+    }
+
+    .player-result-card h3 {
+      margin-bottom: 4px;
+    }
+
+    .result-row {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .result-row span.value {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    .stars {
+      font-size: 18px;
+      margin-top: 6px;
+      color: #fde047;
+    }
+
+    .results-winner {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .play-again-btn {
+      margin-top: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 12px;
+      }
+
+      .card-container {
+        flex-direction: column;
+      }
+
+      .settings-card {
+        max-width: 100%;
+      }
+
+      .race-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .race-header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <h1><span class="flag">🏁</span> Math Dash</h1>
+    </header>
+
+    <!-- CONFIG SCREEN -->
+    <main id="config-screen" class="card-container">
+      <section class="card settings-card">
+        <h2>Your Practice</h2>
+
+        <div class="section-title">Players</div>
+        <div class="btn-group" style="margin-bottom:10px;">
+          <button class="btn-pill active" id="one-player-btn">1 Player</button>
+          <button class="btn-pill" id="two-player-btn">2 Players</button>
+        </div>
+
+        <div class="section-title">Question source</div>
+        <div class="btn-group">
+          <button class="btn-pill active" data-source="GCSE">GCSE bank</button>
+          <button class="btn-pill" data-source="PSAT">PSAT bank</button>
+          <button class="btn-pill" data-source="Generated">Generated</button>
+          <button class="btn-pill" data-source="External">External (JSON)</button>
+        </div>
+        <div
+          id="external-file-row"
+          class="row"
+          style="margin-top:6px; display:none;"
+        >
+          <div>
+            <label for="external-file-input">Upload JSON questions</label>
+            <input type="file" id="external-file-input" accept=".json" />
+            <div class="small" id="external-file-status">
+              No file loaded. File must contain an array of question objects with:
+              <code>text, options[], correctIndex, topic, difficulty, minGrade, maxGrade</code>.
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          <div>
+            <label for="grade-select">Grade level</label>
+            <select id="grade-select">
+              <option value="1">Grade 1</option>
+              <option value="2">Grade 2</option>
+              <option value="3">Grade 3</option>
+              <option value="4">Grade 4</option>
+              <option value="5">Grade 5</option>
+              <option value="6">Grade 6</option>
+              <option value="7">Grade 7</option>
+              <option value="8">Grade 8</option>
+              <option value="9" selected>Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+          <div>
+            <label for="topic-select">Topic</label>
+            <select id="topic-select">
+              <option value="Mixed">Mixed</option>
+              <option value="Arithmetic">Arithmetic</option>
+              <option value="Algebra">Algebra</option>
+              <option value="Fractions">Fractions</option>
+              <option value="Geometry">Geometry</option>
+              <option value="Number">Number</option>
+              <option value="Ratio &amp; Proportion">Ratio &amp; Proportion</option>
+              <option value="Trigonometry">Trigonometry</option>
+              <option value="Probability">Probability</option>
+              <option value="Statistics">Statistics</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title"># of questions / hurdles</div>
+        <div class="slider-row">
+          <input
+            type="range"
+            id="question-count-range"
+            min="5"
+            max="20"
+            value="10"
+          />
+          <div id="question-count-label">10</div>
+        </div>
+
+        <div class="section-title">Start difficulty</div>
+        <div class="difficulty-group">
+          <button class="difficulty-chip active" data-diff="easy">Easy</button>
+          <button class="difficulty-chip" data-diff="medium">Medium</button>
+          <button class="difficulty-chip" data-diff="hard">Hard</button>
+        </div>
+        <div class="small">
+          Questions will get harder as you approach the finish.
+        </div>
+
+        <div class="section-title" style="margin-top:10px;">Time limit</div>
+        <div class="row" style="align-items:center;margin-bottom:6px;">
+          <div style="flex:0 0 auto;">
+            <label>
+              <input type="checkbox" id="time-limit-enable" /> Enable
+            </label>
+          </div>
+          <div class="small">
+            From 30 seconds up to 1.5 hours.
+          </div>
+        </div>
+        <div class="slider-row" id="time-slider-row">
+          <input
+            type="range"
+            id="time-limit-range"
+            min="30"
+            max="5400"
+            step="30"
+            value="600"
+          />
+          <div id="time-limit-label">10:00</div>
+        </div>
+
+        <div id="avatars-player-1-block">
+          <div class="section-title" style="margin-top:12px;">Your avatar</div>
+          <div class="avatar-grid" id="avatar-grid-1"></div>
+          <input
+            type="text"
+            id="player1-name"
+            placeholder="Player 1"
+            value="Player 1"
+          />
+        </div>
+
+        <div id="avatars-player-2-block" class="hidden">
+          <div class="section-title" style="margin-top:12px;">Player 2 avatar</div>
+          <div class="avatar-grid" id="avatar-grid-2"></div>
+          <input
+            type="text"
+            id="player2-name"
+            placeholder="Player 2"
+            value="Player 2"
+          />
+        </div>
+
+        <button class="start-btn" id="start-race-btn">Start race</button>
+      </section>
+
+      <section class="card info-card">
+        <h2>How it works</h2>
+        <ol>
+          <li>
+            Tap to sprint. Each tap pushes your avatar forward along the track.
+          </li>
+          <li>
+            At each hurdle, a maths question pops up. You can only continue after
+            choosing the <strong>correct</strong> answer.
+          </li>
+          <li>
+            Questions get progressively harder toward the finish line, even if
+            you start on Easy.
+          </li>
+          <li>
+            Optionally enable a time limit (30 seconds up to 1.5 hours).
+          </li>
+          <li>
+            Choose one of three built-in sources:
+            <strong>GCSE bank</strong>, <strong>PSAT bank</strong>,
+            <strong>Generated</strong>, or load your own questions from a JSON file.
+          </li>
+        </ol>
+        <p class="tip">
+          Tip: On a keyboard, use <strong>A</strong> for Player 1 and
+          <strong>L</strong> for Player 2 to tap.
+        </p>
+      </section>
+    </main>
+
+    <!-- RACE SCREEN -->
+    <main id="race-screen" class="card-container hidden">
+      <section class="card race-main-card">
+        <div class="race-header">
+          <div>
+            <div class="race-header-major">
+              Topic: <span id="race-topic-label"></span>
+            </div>
+            <div>Grade: <span id="race-grade-label"></span></div>
+          </div>
+          <div class="race-header-right">
+            <div>
+              TIME
+              <span class="value" id="race-time-elapsed">0:00</span>
+            </div>
+            <div>
+              TIME LEFT
+              <span class="value" id="race-time-left">∞</span>
+            </div>
+          </div>
+        </div>
+        <div class="lanes-wrapper" id="lanes-wrapper"></div>
+        <div class="tap-hint">
+          Tap the big buttons, or press A / L on your keyboard.
+        </div>
+      </section>
+    </main>
+
+    <!-- RESULTS SCREEN -->
+    <main id="results-screen" class="card-container hidden">
+      <section class="card results-card">
+        <div class="results-header">Finish! 🏁</div>
+        <div class="results-players" id="results-players"></div>
+        <div class="results-winner" id="results-winner"></div>
+        <button class="play-again-btn" id="play-again-btn">Play again</button>
+        <p class="tip" style="margin-top:12px;">
+          Tip: Increase questions or enable a time limit for a tougher challenge.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ------------------- QUESTION BANK ------------------------- //
+    // Each question: { id, text, options[], correctIndex, topic,
+    //                  difficulty: 'easy'|'medium'|'hard',
+    //                  minGrade, maxGrade }
+
+    const QUESTION_BANK = {
+      GCSE: {
+        Arithmetic: [
+          {
+            id: "gcse-arith-e1",
+            text: "Work out 15% of 200.",
+            options: ["25", "30", "35", "40"],
+            correctIndex: 1,
+            topic: "Arithmetic",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-arith-e2",
+            text: "Calculate 3 × 7 + 5.",
+            options: ["21", "26", "29", "33"],
+            correctIndex: 1,
+            topic: "Arithmetic",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-arith-m1",
+            text: "A cinema ticket costs £6.80. How much do 3 tickets cost?",
+            options: ["£19.80", "£20.40", "£21.60", "£18.40"],
+            correctIndex: 0,
+            topic: "Arithmetic",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-arith-m2",
+            text: "Evaluate 5² − 3².",
+            options: ["4", "16", "25", "34"],
+            correctIndex: 1,
+            topic: "Arithmetic",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-arith-h1",
+            text:
+              "A price increases from £240 to £276. What percentage increase is this?",
+            options: ["12%", "15%", "18%", "20%"],
+            correctIndex: 1,
+            topic: "Arithmetic",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-arith-h2",
+            text:
+              "Evaluate (4.8 × 10³) ÷ (6 × 10²). Give your answer in standard form.",
+            options: ["0.8 × 10¹", "8 × 10⁰", "0.8 × 10²", "8 × 10¹"],
+            correctIndex: 0,
+            topic: "Arithmetic",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+        ],
+        Algebra: [
+          {
+            id: "gcse-alg-e1",
+            text: "Solve: x + 7 = 15.",
+            options: ["7", "8", "22", "2"],
+            correctIndex: 1,
+            topic: "Algebra",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-alg-e2",
+            text: "Simplify: 3x + 2x.",
+            options: ["5", "6x", "5x", "3x²"],
+            correctIndex: 2,
+            topic: "Algebra",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-alg-m1",
+            text: "Solve: 4x − 3 = 13.",
+            options: ["4", "5", "16", "−4"],
+            correctIndex: 0,
+            topic: "Algebra",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-alg-m2",
+            text: "Expand: (x + 4)(x − 2).",
+            options: ["x² + 2x − 8", "x² + 2x + 8", "x² − 2x − 8", "x² − 2x + 8"],
+            correctIndex: 0,
+            topic: "Algebra",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-alg-h1",
+            text: "Solve: 2x² − 5x − 3 = 0.",
+            options: [
+              "x = 3 or x = −1/2",
+              "x = 1 or x = −3/2",
+              "x = 3 or x = 1/2",
+              "x = −3 or x = 1/2",
+            ],
+            correctIndex: 0,
+            topic: "Algebra",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-alg-h2",
+            text:
+              "The nth term of a sequence is 3n − 2. What is the 10th term?",
+            options: ["28", "30", "32", "24"],
+            correctIndex: 0,
+            topic: "Algebra",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+        ],
+        Fractions: [
+          {
+            id: "gcse-frac-e1",
+            text: "Simplify: 4/8.",
+            options: ["1/4", "1/2", "2/3", "3/4"],
+            correctIndex: 1,
+            topic: "Fractions",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 8,
+          },
+          {
+            id: "gcse-frac-e2",
+            text: "What is 2/5 of 30?",
+            options: ["10", "12", "15", "18"],
+            correctIndex: 1,
+            topic: "Fractions",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-frac-m1",
+            text: "Add: 1/3 + 1/4.",
+            options: ["2/7", "7/12", "1/12", "4/7"],
+            correctIndex: 1,
+            topic: "Fractions",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-frac-m2",
+            text: "Write 0.375 as a fraction in simplest form.",
+            options: ["3/8", "5/8", "3/4", "7/8"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-frac-h1",
+            text: "Divide: (5/6) ÷ (2/3).",
+            options: ["5/4", "4/5", "15/12", "10/18"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-frac-h2",
+            text: "Simplify: (3/4) × (8/9).",
+            options: ["2/3", "3/8", "4/9", "1 1/2"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+        ],
+        Geometry: [
+          {
+            id: "gcse-geo-e1",
+            text: "A rectangle is 5 cm long and 3 cm wide. What is its area?",
+            options: ["8 cm²", "15 cm²", "16 cm²", "30 cm²"],
+            correctIndex: 1,
+            topic: "Geometry",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-geo-e2",
+            text: "How many degrees are in a right angle?",
+            options: ["45°", "90°", "180°", "360°"],
+            correctIndex: 1,
+            topic: "Geometry",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 8,
+          },
+          {
+            id: "gcse-geo-m1",
+            text: "The radius of a circle is 4 cm. What is its diameter?",
+            options: ["2 cm", "4 cm", "6 cm", "8 cm"],
+            correctIndex: 3,
+            topic: "Geometry",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-geo-m2",
+            text:
+              "Similar shapes have linear scale factor 1:3. The area scale factor is:",
+            options: ["3", "6", "9", "27"],
+            correctIndex: 2,
+            topic: "Geometry",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-geo-h1",
+            text:
+              "A triangle has sides 7 cm, 8 cm and 9 cm. What type of triangle is it?",
+            options: [
+              "Right-angled",
+              "Isosceles but not right-angled",
+              "Equilateral",
+              "Scalene but not right-angled",
+            ],
+            correctIndex: 3,
+            topic: "Geometry",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-geo-h2",
+            text:
+              "The interior angle of a regular polygon is 150°. How many sides does it have?",
+            options: ["8", "10", "12", "15"],
+            correctIndex: 1,
+            topic: "Geometry",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+        ],
+        Number: [
+          {
+            id: "gcse-num-e1",
+            text: "Round 347 to the nearest ten.",
+            options: ["340", "350", "300", "400"],
+            correctIndex: 1,
+            topic: "Number",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 8,
+          },
+          {
+            id: "gcse-num-e2",
+            text: "Which of these is a prime number?",
+            options: ["9", "12", "17", "21"],
+            correctIndex: 2,
+            topic: "Number",
+            difficulty: "easy",
+            minGrade: 6,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-num-m1",
+            text: "Write 4/5 as a decimal.",
+            options: ["0.4", "0.45", "0.5", "0.8"],
+            correctIndex: 3,
+            topic: "Number",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-num-m2",
+            text: "What is the value of 2⁻³ ?",
+            options: ["1/8", "1/6", "−8", "8"],
+            correctIndex: 0,
+            topic: "Number",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-num-h1",
+            text: "Write 0.00052 in standard form.",
+            options: ["5.2 × 10⁻⁴", "5.2 × 10⁻⁵", "52 × 10⁻⁴", "0.52 × 10⁻³"],
+            correctIndex: 1,
+            topic: "Number",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-num-h2",
+            text:
+              "Express 84 as a product of its prime factors, using indices.",
+            options: [
+              "2² × 3 × 7",
+              "2 × 3² × 7",
+              "2² × 3² × 7",
+              "2³ × 3 × 7",
+            ],
+            correctIndex: 0,
+            topic: "Number",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+        ],
+        "Ratio & Proportion": [
+          {
+            id: "gcse-ratio-e1",
+            text: "Simplify the ratio 6 : 9.",
+            options: ["2 : 3", "3 : 2", "3 : 4", "1 : 3"],
+            correctIndex: 0,
+            topic: "Ratio & Proportion",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-ratio-e2",
+            text:
+              "In a class there are 12 boys and 18 girls. What is the ratio of boys to girls?",
+            options: ["2 : 3", "3 : 2", "2 : 5", "5 : 2"],
+            correctIndex: 0,
+            topic: "Ratio & Proportion",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-ratio-m1",
+            text:
+              "A recipe uses flour and sugar in the ratio 5 : 3. If you use 250 g of flour, how much sugar do you need?",
+            options: ["125 g", "150 g", "175 g", "200 g"],
+            correctIndex: 1,
+            topic: "Ratio & Proportion",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-ratio-m2",
+            text:
+              "Speed is directly proportional to distance when time is constant. If a car travels 60 km at 50 km/h, how far will it travel at 80 km/h in the same time?",
+            options: ["48 km", "60 km", "80 km", "96 km"],
+            correctIndex: 3,
+            topic: "Ratio & Proportion",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-ratio-h1",
+            text:
+              "A drink is made by mixing syrup and water in the ratio 1 : 4. You have 750 ml of water. What volume of syrup is needed?",
+            options: ["150 ml", "175 ml", "187.5 ml", "200 ml"],
+            correctIndex: 0,
+            topic: "Ratio & Proportion",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-ratio-h2",
+            text:
+              "x is inversely proportional to y. When y = 3, x = 12. What is x when y = 8?",
+            options: ["3", "4.5", "7/2", "8"],
+            correctIndex: 1,
+            topic: "Ratio & Proportion",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+        ],
+        Trigonometry: [
+          {
+            id: "gcse-trig-e1",
+            text:
+              "In a right-angled triangle, sin 30° = ?",
+            options: ["1/2", "√3/2", "1", "√2/2"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "easy",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-trig-e2",
+            text:
+              "Which side is opposite the right angle in a right-angled triangle?",
+            options: ["Adjacent", "Opposite", "Hypotenuse", "Median"],
+            correctIndex: 2,
+            topic: "Trigonometry",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-trig-m1",
+            text:
+              "Solve for x: tan x = 1, 0° < x < 180°.",
+            options: ["45° or 135°", "30° or 150°", "60° or 120°", "90°"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "medium",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-trig-m2",
+            text:
+              "In a right-angled triangle, cos 60° = ?",
+            options: ["1/2", "√3/2", "1", "0"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-trig-h1",
+            text:
+              "A ladder leans against a wall making an angle of 70° with the ground. The ladder is 4 m long. How high up the wall does it reach? (2 dp)",
+            options: ["1.37 m", "3.76 m", "4.26 m", "3.20 m"],
+            correctIndex: 1,
+            topic: "Trigonometry",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-trig-h2",
+            text:
+              "In a right-angled triangle, the opposite side to angle θ is 5 cm and the hypotenuse is 13 cm. What is sin θ?",
+            options: ["5/13", "12/13", "13/5", "5/12"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+        ],
+        Probability: [
+          {
+            id: "gcse-prob-e1",
+            text:
+              "A fair coin is tossed once. What is the probability of getting heads?",
+            options: ["0", "1/4", "1/2", "1"],
+            correctIndex: 2,
+            topic: "Probability",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-prob-e2",
+            text:
+              "A bag contains 3 red and 7 blue counters. What is P(red)?",
+            options: ["3/10", "7/10", "1/3", "1/2"],
+            correctIndex: 0,
+            topic: "Probability",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-prob-m1",
+            text:
+              "A fair six-sided die is rolled. What is the probability of getting an even number?",
+            options: ["1/6", "1/3", "1/2", "2/3"],
+            correctIndex: 2,
+            topic: "Probability",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-prob-m2",
+            text:
+              "Two fair coins are tossed. What is the probability of getting exactly one head?",
+            options: ["1/4", "1/2", "3/4", "1"],
+            correctIndex: 1,
+            topic: "Probability",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-prob-h1",
+            text:
+              "A box has 5 red, 4 blue and 1 green ball. One ball is chosen at random. What is P(not red)?",
+            options: ["1/2", "4/10", "5/10", "1/5"],
+            correctIndex: 0,
+            topic: "Probability",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-prob-h2",
+            text:
+              "A bag contains 4 white and 6 black counters. Two counters are taken at random without replacement. What is P(both white)?",
+            options: ["2/15", "4/45", "2/45", "8/45"],
+            correctIndex: 0,
+            topic: "Probability",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+        ],
+        Statistics: [
+          {
+            id: "gcse-stat-e1",
+            text:
+              "The numbers are 4, 6, 6, 10. What is the mean?",
+            options: ["6", "6.5", "7", "8"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-stat-e2",
+            text:
+              "The scores 2, 5, 7, 7, 9 have which mode?",
+            options: ["5", "7", "6", "9"],
+            correctIndex: 1,
+            topic: "Statistics",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "gcse-stat-m1",
+            text:
+              "The marks in a test are 3, 7, 8, 10, 12. What is the median?",
+            options: ["7", "8", "9", "10"],
+            correctIndex: 1,
+            topic: "Statistics",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "gcse-stat-m2",
+            text:
+              "The mean of five numbers is 6. Four of them are 2, 5, 6 and 9. What is the fifth number?",
+            options: ["7", "8", "9", "10"],
+            correctIndex: 1,
+            topic: "Statistics",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-stat-h1",
+            text:
+              "The range of a set of numbers is 9 and the smallest value is 3. What is the largest value?",
+            options: ["9", "10", "11", "12"],
+            correctIndex: 3,
+            topic: "Statistics",
+            difficulty: "hard",
+            minGrade: 7,
+            maxGrade: 11,
+          },
+          {
+            id: "gcse-stat-h2",
+            text:
+              "In a survey, 30% of students walk to school. Out of 240 students, how many walk?",
+            options: ["60", "72", "80", "90"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+        ],
+      },
+
+      // PSAT-style questions
+      PSAT: {
+        Arithmetic: [
+          {
+            id: "psat-arith-e1",
+            text:
+              "A student buys a notebook for $3.50 and a pen for $1.20. How much does she spend in total?",
+            options: ["$4.70", "$4.80", "$5.60", "$6.70"],
+            correctIndex: 0,
+            topic: "Arithmetic",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-arith-e2",
+            text: "What is 35% of 80?",
+            options: ["24", "26", "28", "32"],
+            correctIndex: 1,
+            topic: "Arithmetic",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-arith-m1",
+            text:
+              "A taxi ride costs $2.40 plus $0.80 for each mile. How much does a 6-mile trip cost?",
+            options: ["$6.80", "$7.20", "$7.60", "$8.40"],
+            correctIndex: 2,
+            topic: "Arithmetic",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-arith-m2",
+            text:
+              "The value of a phone is reduced by 30% in a sale. The sale price is $280. What was the original price?",
+            options: ["$392", "$400", "$420", "$460"],
+            correctIndex: 2,
+            topic: "Arithmetic",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-arith-h1",
+            text:
+              "A population grows by 8% each year. It is currently 12,000. What will it be after one year?",
+            options: ["12,640", "12,800", "12,960", "13,200"],
+            correctIndex: 0,
+            topic: "Arithmetic",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-arith-h2",
+            text:
+              "Which of the following is equivalent to 3(2x − 5) − (x − 4)?",
+            options: [
+              "5x − 11",
+              "5x − 19",
+              "7x − 11",
+              "7x − 19",
+            ],
+            correctIndex: 3,
+            topic: "Arithmetic",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+        ],
+        Algebra: [
+          {
+            id: "psat-alg-e1",
+            text:
+              "If 3x = 27, what is the value of x?",
+            options: ["3", "6", "9", "30"],
+            correctIndex: 2,
+            topic: "Algebra",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-alg-e2",
+            text: "Solve for y: 2y − 5 = 11.",
+            options: ["3", "6", "8", "16"],
+            correctIndex: 2,
+            topic: "Algebra",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-alg-m1",
+            text:
+              "The equation y = 4x + 3 represents a line. What is the slope of the line?",
+            options: ["3", "4", "−3", "−4"],
+            correctIndex: 1,
+            topic: "Algebra",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-alg-m2",
+            text:
+              "If 5x − 2 = 3x + 10, what is the value of x?",
+            options: ["4", "5", "6", "8"],
+            correctIndex: 2,
+            topic: "Algebra",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-alg-h1",
+            text:
+              "A quadratic function is defined by f(x) = x² − 6x + 5. What is the value of f(3)?",
+            options: ["−4", "−1", "2", "5"],
+            correctIndex: 1,
+            topic: "Algebra",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-alg-h2",
+            text:
+              "The system of equations is 2x + y = 7 and x − y = 1. What is the value of x?",
+            options: ["2", "3", "4", "5"],
+            correctIndex: 2,
+            topic: "Algebra",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+        ],
+        Fractions: [
+          {
+            id: "psat-frac-e1",
+            text: "Which fraction is equivalent to 0.6 ?",
+            options: ["3/5", "2/3", "4/5", "3/4"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-frac-e2",
+            text: "Add: 1/2 + 1/3.",
+            options: ["5/6", "2/5", "3/5", "1/6"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-frac-m1",
+            text:
+              "A recipe uses 2 1/2 cups of flour. How many cups is this as an improper fraction?",
+            options: ["5/2", "3/2", "7/2", "4/3"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-frac-m2",
+            text:
+              "Multiply: (3/4) × (2/5).",
+            options: ["6/9", "6/20", "3/10", "15/8"],
+            correctIndex: 2,
+            topic: "Fractions",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-frac-h1",
+            text:
+              "A car travels 3/5 of a journey in the first hour and 1/6 of the journey in the second hour. What fraction of the journey is left?",
+            options: ["1/30", "7/30", "1/5", "2/5"],
+            correctIndex: 1,
+            topic: "Fractions",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-frac-h2",
+            text:
+              "Divide: (7/8) ÷ (1/4).",
+            options: ["7/2", "7/4", "7/32", "7/12"],
+            correctIndex: 0,
+            topic: "Fractions",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+        ],
+        Geometry: [
+          {
+            id: "psat-geo-e1",
+            text:
+              "A triangle has a base of 10 cm and height of 6 cm. What is its area?",
+            options: ["16 cm²", "30 cm²", "60 cm²", "120 cm²"],
+            correctIndex: 1,
+            topic: "Geometry",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-geo-e2",
+            text:
+              "A square has side length 5 m. What is its perimeter?",
+            options: ["10 m", "15 m", "20 m", "25 m"],
+            correctIndex: 2,
+            topic: "Geometry",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "psat-geo-m1",
+            text:
+              "A circle has circumference 31.4 cm (use π ≈ 3.14). What is its radius?",
+            options: ["2.5 cm", "3.5 cm", "5 cm", "10 cm"],
+            correctIndex: 2,
+            topic: "Geometry",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-geo-m2",
+            text:
+              "A right triangle has legs of length 6 and 8. What is the length of the hypotenuse?",
+            options: ["10", "12", "14", "√100"],
+            correctIndex: 0,
+            topic: "Geometry",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-geo-h1",
+            text:
+              "The volume of a rectangular prism is 240 cm³. Its base is 8 cm by 5 cm. What is its height?",
+            options: ["5 cm", "6 cm", "7 cm", "8 cm"],
+            correctIndex: 1,
+            topic: "Geometry",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-geo-h2",
+            text:
+              "A regular hexagon has side length 4 cm. What is its perimeter?",
+            options: ["16 cm", "20 cm", "24 cm", "28 cm"],
+            correctIndex: 2,
+            topic: "Geometry",
+            difficulty: "hard",
+            minGrade: 7,
+            maxGrade: 11,
+          },
+        ],
+        Number: [
+          {
+            id: "psat-num-e1",
+            text: "Which of the following is equivalent to 3/4 ?",
+            options: ["6/8", "8/6", "9/16", "12/16"],
+            correctIndex: 0,
+            topic: "Number",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "psat-num-e2",
+            text: "What is the absolute value of −7?",
+            options: ["−7", "0", "7", "14"],
+            correctIndex: 2,
+            topic: "Number",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 9,
+          },
+          {
+            id: "psat-num-m1",
+            text:
+              "Write 3.6 × 10⁴ in standard decimal notation.",
+            options: ["360", "3600", "36,000", "360,000"],
+            correctIndex: 2,
+            topic: "Number",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-num-m2",
+            text:
+              "The value of 5⁰ + 5¹ is:",
+            options: ["5", "6", "10", "25"],
+            correctIndex: 1,
+            topic: "Number",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-num-h1",
+            text:
+              "If a number is multiplied by 1/3 and then by 9, the result is 36. What was the original number?",
+            options: ["4", "8", "12", "18"],
+            correctIndex: 1,
+            topic: "Number",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-num-h2",
+            text:
+              "Simplify: (2x³)(3x²).",
+            options: ["5x⁵", "6x⁵", "6x⁶", "6x²"],
+            correctIndex: 1,
+            topic: "Number",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+        ],
+        "Ratio & Proportion": [
+          {
+            id: "psat-ratio-e1",
+            text:
+              "Two numbers are in the ratio 2 : 5. If the smaller number is 8, what is the larger number?",
+            options: ["12", "18", "20", "25"],
+            correctIndex: 2,
+            topic: "Ratio & Proportion",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-ratio-e2",
+            text:
+              "A map scale is 1 cm : 5 km. On the map the distance between two towns is 4 cm. What is the actual distance?",
+            options: ["10 km", "15 km", "20 km", "25 km"],
+            correctIndex: 2,
+            topic: "Ratio & Proportion",
+            difficulty: "easy",
+            minGrade: 8,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-ratio-m1",
+            text:
+              "In a mixture of nuts, the ratio of almonds to cashews is 3 : 2. There are 40 cashews. How many almonds are there?",
+            options: ["30", "45", "50", "60"],
+            correctIndex: 3,
+            topic: "Ratio & Proportion",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-ratio-m2",
+            text:
+              "If y is directly proportional to x and y = 18 when x = 6, what is y when x = 10?",
+            options: ["25", "28", "30", "36"],
+            correctIndex: 2,
+            topic: "Ratio & Proportion",
+            difficulty: "medium",
+            minGrade: 9,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-ratio-h1",
+            text:
+              "A drink is made by mixing concentrate and water in the ratio 2 : 7. If 630 mL of drink is made, how much concentrate is used?",
+            options: ["90 mL", "120 mL", "140 mL", "180 mL"],
+            correctIndex: 3,
+            topic: "Ratio & Proportion",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-ratio-h2",
+            text:
+              "The ratio of boys to girls in a club is 5 : 4. After 6 more girls join and the number of boys stays the same, the ratio becomes 5 : 5. How many boys are in the club?",
+            options: ["10", "15", "20", "25"],
+            correctIndex: 1,
+            topic: "Ratio & Proportion",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+        ],
+        Trigonometry: [
+          {
+            id: "psat-trig-e1",
+            text:
+              "In a right triangle, which trigonometric ratio is defined as opposite / hypotenuse?",
+            options: ["sin θ", "cos θ", "tan θ", "cot θ"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "easy",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-trig-e2",
+            text:
+              "What is cos 0° ?",
+            options: ["0", "1", "−1", "√3/2"],
+            correctIndex: 1,
+            topic: "Trigonometry",
+            difficulty: "easy",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-trig-m1",
+            text:
+              "A right triangle has angle A = 30° and hypotenuse 12. What is the length of the side opposite angle A?",
+            options: ["3", "4", "6", "12"],
+            correctIndex: 2,
+            topic: "Trigonometry",
+            difficulty: "medium",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-trig-m2",
+            text:
+              "If tan θ = 3/4, which of the following could be sin θ in a right triangle?",
+            options: ["3/5", "4/5", "5/3", "5/4"],
+            correctIndex: 0,
+            topic: "Trigonometry",
+            difficulty: "medium",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-trig-h1",
+            text:
+              "In a right triangle, the legs are 5 and 12. What is sin of the angle opposite the side of length 12?",
+            options: ["5/13", "12/13", "13/5", "13/12"],
+            correctIndex: 1,
+            topic: "Trigonometry",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-trig-h2",
+            text:
+              "If sin x = 0.6 and cos x = 0.8, what is tan x?",
+            options: ["0.48", "0.75", "1.25", "1.33"],
+            correctIndex: 1,
+            topic: "Trigonometry",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+        ],
+        Probability: [
+          {
+            id: "psat-prob-e1",
+            text:
+              "A bag contains 4 red and 6 green marbles. What is the probability that a marble chosen at random is green?",
+            options: ["2/5", "3/5", "1/2", "4/5"],
+            correctIndex: 1,
+            topic: "Probability",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-prob-e2",
+            text:
+              "A number from 1 to 10 is chosen at random. What is the probability that it is a multiple of 3?",
+            options: ["1/10", "2/10", "3/10", "4/10"],
+            correctIndex: 1,
+            topic: "Probability",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-prob-m1",
+            text:
+              "Two six-sided dice are rolled. What is the probability that the sum is 7?",
+            options: ["1/6", "1/8", "5/36", "7/36"],
+            correctIndex: 0,
+            topic: "Probability",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-prob-m2",
+            text:
+              "A spinner is divided into 5 equal regions labeled A, B, C, D, E. What is P(A or B)?",
+            options: ["1/5", "2/5", "3/5", "4/5"],
+            correctIndex: 1,
+            topic: "Probability",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-prob-h1",
+            text:
+              "From a deck of 52 cards, one card is drawn. What is the probability that it is a heart?",
+            options: ["1/4", "1/13", "4/13", "13/52"],
+            correctIndex: 0,
+            topic: "Probability",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-prob-h2",
+            text:
+              "A jar has 3 blue, 5 red and 2 yellow beads. Two beads are drawn without replacement. What is the probability that both are red?",
+            options: ["1/3", "1/5", "2/9", "5/18"],
+            correctIndex: 3,
+            topic: "Probability",
+            difficulty: "hard",
+            minGrade: 9,
+            maxGrade: 12,
+          },
+        ],
+        Statistics: [
+          {
+            id: "psat-stat-e1",
+            text:
+              "The data set is 4, 4, 5, 7, 10. What is the mean?",
+            options: ["4", "5", "6", "7"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-stat-e2",
+            text:
+              "The median of 3, 8, 12, 14, 18 is:",
+            options: ["8", "12", "14", "18"],
+            correctIndex: 1,
+            topic: "Statistics",
+            difficulty: "easy",
+            minGrade: 7,
+            maxGrade: 10,
+          },
+          {
+            id: "psat-stat-m1",
+            text:
+              "The five numbers 4, 6, 7, 9, x have mean 8. What is x?",
+            options: ["9", "10", "11", "12"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "medium",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-stat-m2",
+            text:
+              "The range of the data 12, 15, 17, 22, 25 is:",
+            options: ["3", "10", "13", "37"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "medium",
+            minGrade: 7,
+            maxGrade: 11,
+          },
+          {
+            id: "psat-stat-h1",
+            text:
+              "In a class, test scores are normally distributed with mean 70 and standard deviation 8. Which score is one standard deviation above the mean?",
+            options: ["62", "70", "78", "86"],
+            correctIndex: 2,
+            topic: "Statistics",
+            difficulty: "hard",
+            minGrade: 10,
+            maxGrade: 12,
+          },
+          {
+            id: "psat-stat-h2",
+            text:
+              "If 40% of 150 students prefer maths, how many do not prefer maths?",
+            options: ["60", "80", "90", "120"],
+            correctIndex: 1,
+            topic: "Statistics",
+            difficulty: "hard",
+            minGrade: 8,
+            maxGrade: 11,
+          },
+        ],
+      },
+    };
+
+    const DIFF_ORDER = ["easy", "medium", "hard"];
+    const AVATAR_EMOJIS = ["🏃‍♀️", "🤖", "🐱", "🧙‍♂️", "🦊", "🧑‍🎓", "🦄", "🐸", "🐼", "🦁"];
+    let externalQuestions = [];
+
+    // ------------------- UTILS ------------------------- //
+    function formatTime(seconds) {
+      seconds = Math.max(0, Math.floor(seconds));
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      if (h > 0) {
+        return `${h}:${m.toString().padStart(2, "0")}:${s
+          .toString()
+          .padStart(2, "0")}`;
+      }
+      return `${m}:${s.toString().padStart(2, "0")}`;
+    }
+
+    function formatTimeShort(seconds) {
+      seconds = Math.max(0, Math.floor(seconds));
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      if (h > 0) {
+        return `${h}h ${m.toString().padStart(2, "0")}m`;
+      }
+      return `${m}:${s.toString().padStart(2, "0")}`;
+    }
+
+    function randChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Decide difficulty for question index i of N, given starting difficulty.
+    function difficultyForIndex(i, total, startDiff) {
+      const frac = (i + 1) / total;
+      if (startDiff === "hard") return "hard";
+      if (startDiff === "medium") {
+        return frac <= 0.5 ? "medium" : "hard";
+      }
+      // startDiff === 'easy'
+      if (frac <= 0.4) return "easy";
+      if (frac <= 0.8) return "medium";
+      return "hard";
+    }
+
+    // ------------------ GENERATED QUESTIONS ---------------------- //
+
+    function generateQuestion(topic, diff, grade) {
+      // For topic Mixed, pick a random real topic
+      const topics = [
+        "Arithmetic",
+        "Algebra",
+        "Fractions",
+        "Geometry",
+        "Number",
+        "Ratio & Proportion",
+        "Trigonometry",
+        "Probability",
+        "Statistics",
+      ];
+      if (topic === "Mixed") {
+        topic = randChoice(topics);
+      }
+
+      const id =
+        "gen-" +
+        topic.replace(/[^A-Za-z]/g, "").toLowerCase() +
+        "-" +
+        Math.random().toString(16).slice(2, 8);
+
+      let text = "";
+      let options = [];
+      let correctIndex = 0;
+
+      if (topic === "Arithmetic" || topic === "Number") {
+        const a =
+          diff === "easy"
+            ? Math.ceil(Math.random() * 10)
+            : Math.ceil(Math.random() * 40);
+        const b =
+          diff === "hard"
+            ? Math.ceil(Math.random() * 30)
+            : Math.ceil(Math.random() * 15);
+        const op = randChoice(["+", "-", "×"]);
+        let ans;
+        if (op === "+") {
+          ans = a + b;
+          text = `Calculate ${a} + ${b}.`;
+        } else if (op === "-") {
+          ans = a - b;
+          text = `Calculate ${a} − ${b}.`;
+        } else {
+          ans = a * b;
+          text = `Calculate ${a} × ${b}.`;
+        }
+        const distractors = [ans + 1, ans - 1, ans + 2];
+        options = [ans, ...distractors]
+          .sort(() => Math.random() - 0.5)
+          .map(String);
+        correctIndex = options.indexOf(String(ans));
+      } else if (topic === "Algebra") {
+        // Solve ax + b = c
+        const a =
+          diff === "hard"
+            ? Math.ceil(Math.random() * 5) + 2
+            : Math.ceil(Math.random() * 3) + 1;
+        const xVal = Math.ceil(Math.random() * 8);
+        const b = diff === "easy"
+          ? Math.ceil(Math.random() * 5)
+          : Math.ceil(Math.random() * 10);
+        const c = a * xVal + b;
+        text = `Solve: ${a}x + ${b} = ${c}.`;
+        const ans = xVal;
+        options = [ans, ans + 1, ans - 1, ans + 2]
+          .sort(() => Math.random() - 0.5)
+          .map(String);
+        correctIndex = options.indexOf(String(ans));
+      } else if (topic === "Fractions") {
+        const n1 = 1 + Math.floor(Math.random() * 4);
+        const d1 = 2 + Math.floor(Math.random() * 5);
+        const n2 = 1 + Math.floor(Math.random() * 4);
+        const d2 = 2 + Math.floor(Math.random() * 5);
+        text = `Add: ${n1}/${d1} + ${n2}/${d2}.`;
+        const common = d1 * d2;
+        const num = n1 * d2 + n2 * d1;
+        function gcd(x, y) {
+          while (y) [x, y] = [y, x % y];
+          return x;
+        }
+        const g = gcd(num, common);
+        const ansNum = num / g;
+        const ansDen = common / g;
+        const ans = `${ansNum}/${ansDen}`;
+        options = [
+          ans,
+          `${ansNum + 1}/${ansDen}`,
+          `${ansNum}/${ansDen + 1}`,
+          `${ansNum - 1}/${ansDen}`,
+        ].sort(() => Math.random() - 0.5);
+        correctIndex = options.indexOf(ans);
+      } else if (topic === "Geometry") {
+        if (diff === "easy") {
+          const l = 3 + Math.floor(Math.random() * 7);
+          const w = 3 + Math.floor(Math.random() * 7);
+          const area = l * w;
+          text = `A rectangle is ${l} cm long and ${w} cm wide. What is its area?`;
+          options = [
+            `${area} cm²`,
+            `${area + l} cm²`,
+            `${area + w} cm²`,
+            `${area - l} cm²`,
+          ];
+          options.sort(() => Math.random() - 0.5);
+          correctIndex = options.indexOf(`${area} cm²`);
+        } else {
+          const r = 2 + Math.floor(Math.random() * 5);
+          const area = (Math.PI * r * r).toFixed(1);
+          text = `A circle has radius ${r} cm. Using π ≈ 3.14, what is its area (1 d.p.)?`;
+          const ans = area;
+          options = [
+            ans,
+            (area * 0.9).toFixed(1),
+            (area * 1.1).toFixed(1),
+            (Math.PI * r * (r + 1)).toFixed(1),
+          ];
+          options = [...new Set(options)];
+          options.sort(() => Math.random() - 0.5);
+          correctIndex = options.indexOf(ans);
+        }
+      } else if (topic === "Ratio & Proportion") {
+        const a = 2 + Math.floor(Math.random() * 4);
+        const b = 3 + Math.floor(Math.random() * 5);
+        const k = 2 + Math.floor(Math.random() * 4);
+        text = `In a recipe, the ratio of sugar to flour is ${a} : ${b}. If you use ${
+          b * k
+        } cups of flour, how many cups of sugar do you need?`;
+        const ans = a * k;
+        options = [ans, ans + 1, ans - 1, ans + 2].sort(
+          () => Math.random() - 0.5
+        );
+        options = options.map((x) => `${x} cups`);
+        correctIndex = options.indexOf(`${ans} cups`);
+      } else if (topic === "Trigonometry") {
+        if (diff === "easy") {
+          text = "In a right triangle, which side is opposite the right angle?";
+          options = ["Base", "Height", "Hypotenuse", "Median"];
+          correctIndex = 2;
+        } else {
+          const hyp = 10 + 5 * Math.floor(Math.random() * 3);
+          const angle = 30;
+          const opp = ((hyp * 0.5) * 100) / 100;
+          text = `A right triangle has hypotenuse ${hyp} cm and angle A = ${angle}°. What is the length of the side opposite angle A? (nearest whole number)`;
+          const ans = Math.round(opp);
+          options = [ans, ans - 2, ans + 2, ans + 4].sort(
+            () => Math.random() - 0.5
+          );
+          correctIndex = options.indexOf(ans);
+        }
+        options = options.map(String);
+      } else if (topic === "Probability") {
+        const total = 10;
+        const fav = 2 + Math.floor(Math.random() * 7);
+        text = `A box contains ${fav} red counters and ${
+          total - fav
+        } blue counters. One counter is chosen at random. What is P(red)?`;
+        const ans = `${fav}/${total}`;
+        options = [ans, `${total - fav}/${total}`, "1/2", `${fav}/${2 * total}`];
+        options.sort(() => Math.random() - 0.5);
+        correctIndex = options.indexOf(ans);
+      } else if (topic === "Statistics") {
+        const a = 2 + Math.floor(Math.random() * 6);
+        const d = 3 + Math.floor(Math.random() * 6);
+        const data = [a, a + d, a + 2 * d, a + 3 * d, a + 4 * d];
+        const mean =
+          data.reduce((sum, v) => sum + v, 0) / data.length;
+        text = `The five numbers are ${data.join(", ")}. What is their mean?`;
+        const ans = mean;
+        options = [ans, ans - 1, ans + 1, ans + 2].sort(
+          () => Math.random() - 0.5
+        );
+        correctIndex = options.indexOf(ans);
+        options = options.map(String);
+      }
+
+      return {
+        id,
+        text,
+        options,
+        correctIndex,
+        topic,
+        difficulty: diff,
+        minGrade: 1,
+        maxGrade: 12,
+        sourceType: "Generated",
+      };
+    }
+
+    // ------------------- GAME STATE ---------------------- //
+
+    const state = {
+      config: null,
+      questionsByPlayer: [],
+      players: [],
+      totalQuestions: 0, // per player
+      hurdlePositions: [],
+      gameStartTime: null,
+      timerIntervalId: null,
+      timeUp: false,
+      activeQuestions: [], // per player
+    };
+
+    // ------------------ DOM REFERENCES -------------------- //
+    const configScreen = document.getElementById("config-screen");
+    const raceScreen = document.getElementById("race-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const onePlayerBtn = document.getElementById("one-player-btn");
+    const twoPlayerBtn = document.getElementById("two-player-btn");
+    const sourceButtons = document.querySelectorAll("[data-source]");
+    const gradeSelect = document.getElementById("grade-select");
+    const topicSelect = document.getElementById("topic-select");
+    const questionCountRange = document.getElementById("question-count-range");
+    const questionCountLabel = document.getElementById("question-count-label");
+    const diffButtons = document.querySelectorAll(".difficulty-chip");
+    const timeEnableCheckbox = document.getElementById("time-limit-enable");
+    const timeSliderRow = document.getElementById("time-slider-row");
+    const timeRange = document.getElementById("time-limit-range");
+    const timeLabel = document.getElementById("time-limit-label");
+    const avatarGrid1 = document.getElementById("avatar-grid-1");
+    const avatarGrid2 = document.getElementById("avatar-grid-2");
+    const externalFileRow = document.getElementById("external-file-row");
+    const externalFileInput = document.getElementById("external-file-input");
+    const externalFileStatus = document.getElementById("external-file-status");
+    const player1NameInput = document.getElementById("player1-name");
+    const player2NameInput = document.getElementById("player2-name");
+    const avatarsPlayer2Block = document.getElementById("avatars-player-2-block");
+    const startRaceBtn = document.getElementById("start-race-btn");
+
+    const raceTopicLabel = document.getElementById("race-topic-label");
+    const raceGradeLabel = document.getElementById("race-grade-label");
+    const raceTimeElapsed = document.getElementById("race-time-elapsed");
+    const raceTimeLeft = document.getElementById("race-time-left");
+    const lanesWrapper = document.getElementById("lanes-wrapper");
+
+    const resultsPlayers = document.getElementById("results-players");
+    const resultsWinner = document.getElementById("results-winner");
+    const playAgainBtn = document.getElementById("play-again-btn");
+
+    // ----------------- INITIAL UI SETUP -------------------- //
+
+    function renderAvatarGrid(container) {
+      container.innerHTML = "";
+      AVATAR_EMOJIS.forEach((emoji, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avatar-btn";
+        btn.textContent = emoji;
+        if (i === 0) btn.classList.add("selected");
+        btn.dataset.avatar = emoji;
+        btn.addEventListener("click", () => {
+          const allForPlayer = container.querySelectorAll(".avatar-btn");
+          allForPlayer.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    renderAvatarGrid(avatarGrid1);
+    renderAvatarGrid(avatarGrid2);
+    timeSliderRow.style.display = "none"; // initially hidden
+
+    questionCountLabel.textContent = questionCountRange.value;
+    timeLabel.textContent = formatTimeShort(parseInt(timeRange.value, 10));
+
+    // Players toggle
+    function setPlayers(count) {
+      if (count === 1) {
+        onePlayerBtn.classList.add("active");
+        twoPlayerBtn.classList.remove("active");
+        avatarsPlayer2Block.classList.add("hidden");
+      } else {
+        twoPlayerBtn.classList.add("active");
+        onePlayerBtn.classList.remove("active");
+        avatarsPlayer2Block.classList.remove("hidden");
+      }
+    }
+
+    onePlayerBtn.addEventListener("click", () => setPlayers(1));
+    twoPlayerBtn.addEventListener("click", () => setPlayers(2));
+
+    // Source buttons
+    function getSelectedSource() {
+      let src = "GCSE";
+      sourceButtons.forEach((btn) => {
+        if (btn.classList.contains("active")) src = btn.dataset.source;
+      });
+      return src;
+    }
+
+    sourceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sourceButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (btn.dataset.source === "External") {
+          externalFileRow.style.display = "flex";
+        } else {
+          externalFileRow.style.display = "none";
+        }
+      });
+    });
+
+    // Difficulty chips
+    function getSelectedDifficulty() {
+      let diff = "easy";
+      diffButtons.forEach((btn) => {
+        if (btn.classList.contains("active")) diff = btn.dataset.diff;
+      });
+      return diff;
+    }
+
+    diffButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        diffButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Sliders
+    questionCountRange.addEventListener("input", () => {
+      questionCountLabel.textContent = questionCountRange.value;
+    });
+
+    timeRange.addEventListener("input", () => {
+      const val = parseInt(timeRange.value, 10);
+      timeLabel.textContent = formatTimeShort(val);
+    });
+
+    timeEnableCheckbox.addEventListener("change", () => {
+      timeSliderRow.style.display = timeEnableCheckbox.checked ? "flex" : "none";
+    });
+
+    // External file upload
+    externalFileInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) {
+        externalQuestions = [];
+        externalFileStatus.textContent = "No file loaded.";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) {
+            throw new Error("JSON must be an array of questions.");
+          }
+
+          externalQuestions = data
+            .map((q, index) => ({
+              id: q.id || `ext-${index}`,
+              text: q.text,
+              options: q.options,
+              correctIndex:
+                typeof q.correctIndex === "number" ? q.correctIndex : 0,
+              topic: q.topic || "Mixed",
+              difficulty: (q.difficulty || "medium").toLowerCase(),
+              minGrade: q.minGrade ?? 1,
+              maxGrade: q.maxGrade ?? 12,
+            }))
+            .filter(
+              (q) =>
+                q.text &&
+                Array.isArray(q.options) &&
+                q.options.length >= 2
+            );
+
+          externalFileStatus.textContent = `Loaded ${externalQuestions.length} questions from "${file.name}".`;
+        } catch (err) {
+          externalQuestions = [];
+          externalFileStatus.textContent =
+            "Could not read file: " + err.message;
+        }
+      };
+
+      reader.readAsText(file);
+    });
+
+    // ------------------- QUESTION SELECTION ----------------------- //
+
+    function collectQuestionsFromBank(source, topic, grade) {
+      const bank = QUESTION_BANK[source];
+      if (!bank) return [];
+      let allQuestions = [];
+      if (topic === "Mixed") {
+        Object.keys(bank).forEach((t) => {
+          allQuestions = allQuestions.concat(bank[t]);
+        });
+      } else if (bank[topic]) {
+        allQuestions = bank[topic];
+      }
+
+      const gradeInt = parseInt(grade, 10);
+      let filtered = allQuestions.filter(
+        (q) =>
+          (q.minGrade == null || gradeInt >= q.minGrade) &&
+          (q.maxGrade == null || gradeInt <= q.maxGrade)
+      );
+
+      if (filtered.length === 0) filtered = allQuestions.slice();
+      return filtered;
+    }
+
+    function pickQuestionForDiff(candidate, desiredDiff, usedIds) {
+      function avail(filterFn) {
+        return candidate.filter((q) => {
+          const id = q.id || `${q.text}|${q.correctIndex}`;
+          return filterFn(q) && !usedIds.has(id);
+        });
+      }
+
+      let pool = avail((q) => q.difficulty === desiredDiff);
+      if (!pool.length) {
+        pool = avail(() => true);
+      }
+      if (!pool.length) {
+        pool = candidate;
+      }
+      return randChoice(pool);
+    }
+
+    function buildQuestionsByPlayer(config) {
+      const players = config.players;
+      const perPlayer = config.numQuestions;
+      const topic = config.topic;
+      const grade = config.gradeLevel;
+      const source = config.source;
+
+      const questionsByPlayer = Array.from({ length: players }, () =>
+        new Array(perPlayer)
+      );
+
+      if (source === "Generated") {
+        for (let p = 0; p < players; p++) {
+          for (let h = 0; h < perPlayer; h++) {
+            const diff = difficultyForIndex(
+              h,
+              perPlayer,
+              config.startDifficulty
+            );
+            questionsByPlayer[p][h] = generateQuestion(topic, diff, grade);
+          }
+        }
+        return questionsByPlayer;
+      }
+
+      let candidate;
+      if (source === "External") {
+        candidate = externalQuestions.slice();
+        if (!candidate.length) {
+          alert(
+            "No external questions loaded. Please upload a JSON file first."
+          );
+          return null;
+        }
+      } else {
+        candidate = collectQuestionsFromBank(source, topic, grade);
+      }
+
+      if (!candidate.length) {
+        alert("No questions available for this combination.");
+        return null;
+      }
+
+      for (let h = 0; h < perPlayer; h++) {
+        const diff = difficultyForIndex(h, perPlayer, config.startDifficulty);
+        const usedIdsThisHurdle = new Set();
+        for (let p = 0; p < players; p++) {
+          const q = pickQuestionForDiff(candidate, diff, usedIdsThisHurdle);
+          questionsByPlayer[p][h] = q;
+          const id = q.id || `${q.text}|${q.correctIndex}`;
+          usedIdsThisHurdle.add(id);
+        }
+      }
+
+      return questionsByPlayer;
+    }
+
+    // ------------------- GAME START -------------------------- //
+
+    function getSelectedAvatar(container) {
+      const selected = container.querySelector(".avatar-btn.selected");
+      return selected ? selected.dataset.avatar : AVATAR_EMOJIS[0];
+    }
+
+    function startGame() {
+      const players =
+        twoPlayerBtn.classList.contains("active") ? 2 : 1;
+
+      const config = {
+        players,
+        source: getSelectedSource(),
+        gradeLevel: parseInt(gradeSelect.value, 10),
+        topic: topicSelect.value,
+        numQuestions: parseInt(questionCountRange.value, 10),
+        startDifficulty: getSelectedDifficulty(),
+        timeLimitEnabled: timeEnableCheckbox.checked,
+        timeLimitSeconds: parseInt(timeRange.value, 10),
+        playerConfigs: [
+          {
+            name: (player1NameInput.value || "Player 1").trim(),
+            avatar: getSelectedAvatar(avatarGrid1),
+          },
+        ],
+      };
+
+      if (players === 2) {
+        config.playerConfigs.push({
+          name: (player2NameInput.value || "Player 2").trim(),
+          avatar: getSelectedAvatar(avatarGrid2),
+        });
+      }
+
+      state.config = config;
+      const questionsByPlayer = buildQuestionsByPlayer(config);
+      if (!questionsByPlayer) return;
+
+      state.questionsByPlayer = questionsByPlayer;
+      state.totalQuestions = config.numQuestions;
+      state.hurdlePositions = [];
+      for (let i = 1; i <= state.totalQuestions; i++) {
+        const pos = 0.1 + (0.8 * i) / (state.totalQuestions + 1);
+        state.hurdlePositions.push(pos);
+      }
+
+      state.players = config.playerConfigs.map((pc) => ({
+        name: pc.name,
+        avatar: pc.avatar,
+        progress: 0,
+        questionsSeen: 0,
+        correctFirstTry: 0,
+        nextHurdleIndex: 0,
+        finished: false,
+        finishTimeMs: null,
+        laneElements: null,
+        hasOpenQuestion: false,
+      }));
+
+      state.activeQuestions = new Array(players).fill(null);
+      state.gameStartTime = performance.now();
+      state.timeUp = false;
+
+      showRaceScreen();
+      setupRaceUI();
+      startTimer();
+    }
+
+    startRaceBtn.addEventListener("click", startGame);
+
+    // ------------------- RACE UI -------------------------- //
+
+    function showRaceScreen() {
+      configScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      raceScreen.classList.remove("hidden");
+      raceTopicLabel.textContent = state.config.topic;
+      raceGradeLabel.textContent = `Grade ${state.config.gradeLevel}`;
+      raceTimeElapsed.textContent = "0:00";
+      raceTimeLeft.textContent = state.config.timeLimitEnabled
+        ? formatTime(state.config.timeLimitSeconds)
+        : "∞";
+    }
+
+    function setupRaceUI() {
+      lanesWrapper.innerHTML = "";
+      state.players.forEach((player, idx) => {
+        const lane = document.createElement("div");
+        lane.className = "lane";
+
+        const header = document.createElement("div");
+        header.className = "lane-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "lane-name";
+        nameSpan.textContent = player.name;
+        const progSpan = document.createElement("span");
+        progSpan.className = "lane-progress";
+        progSpan.innerHTML = `Progress: <span class="value">0%</span>`;
+        header.appendChild(nameSpan);
+        header.appendChild(progSpan);
+
+        const track = document.createElement("div");
+        track.className = "lane-track";
+        const finishBar = document.createElement("div");
+        finishBar.className = "finish-bar";
+        track.appendChild(finishBar);
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = player.avatar;
+        avatar.style.left = "0%";
+        track.appendChild(avatar);
+
+        // Hurdles
+        state.hurdlePositions.forEach((pos) => {
+          const hurdle = document.createElement("div");
+          hurdle.className = "hurdle";
+          hurdle.style.left = `${pos * 100}%`;
+          track.appendChild(hurdle);
+        });
+
+        const tapBtn = document.createElement("button");
+        tapBtn.className = "tap-btn active";
+        tapBtn.textContent = `${player.name}: TAP!`;
+        tapBtn.addEventListener("click", () => handleTap(idx));
+
+        const questionPanel = document.createElement("div");
+        questionPanel.className = "lane-question hidden";
+
+        lane.appendChild(header);
+        lane.appendChild(track);
+        lane.appendChild(questionPanel);
+        lane.appendChild(tapBtn);
+
+        lanesWrapper.appendChild(lane);
+
+        player.laneElements = {
+          lane,
+          progressValue: progSpan.querySelector(".value"),
+          avatarEl: avatar,
+          tapBtn,
+          questionPanel,
+        };
+      });
+    }
+
+    function updatePlayerUI(index) {
+      const player = state.players[index];
+      const el = player.laneElements;
+      const percent = Math.round(player.progress * 100);
+      el.progressValue.textContent = `${percent}%`;
+      el.avatarEl.style.left = `${player.progress * 100}%`;
+    }
+
+    function handleTap(playerIndex) {
+      if (state.timeUp) return;
+      const player = state.players[playerIndex];
+      if (player.finished || player.hasOpenQuestion) return;
+
+      player.progress = Math.min(1, player.progress + 0.02);
+
+      const hurdleIdx = player.nextHurdleIndex;
+      if (
+        hurdleIdx < state.totalQuestions &&
+        player.progress >= state.hurdlePositions[hurdleIdx]
+      ) {
+        player.progress = state.hurdlePositions[hurdleIdx];
+        updatePlayerUI(playerIndex);
+        openQuestionForPlayer(playerIndex, hurdleIdx);
+        return;
+      }
+
+      if (
+        player.nextHurdleIndex >= state.totalQuestions &&
+        player.progress >= 1
+      ) {
+        player.progress = 1;
+        finishPlayer(playerIndex);
+      }
+
+      updatePlayerUI(playerIndex);
+    }
+
+    // Keyboard controls: A for player 1, L for player 2
+    document.addEventListener("keydown", (e) => {
+      if (raceScreen.classList.contains("hidden")) return;
+      if (state.timeUp) return;
+      if (e.key.toLowerCase() === "a") {
+        handleTap(0);
+      } else if (e.key.toLowerCase() === "l" && state.players.length > 1) {
+        handleTap(1);
+      }
+    });
+
+    // ---------------- TIMER ------------------- //
+
+    function startTimer() {
+      if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+      state.timerIntervalId = setInterval(() => {
+        const now = performance.now();
+        const elapsedSeconds = (now - state.gameStartTime) / 1000;
+        raceTimeElapsed.textContent = formatTime(elapsedSeconds);
+
+        if (state.config.timeLimitEnabled) {
+          const remaining = state.config.timeLimitSeconds - elapsedSeconds;
+          raceTimeLeft.textContent =
+            remaining <= 0 ? "0:00" : formatTime(remaining);
+          if (remaining <= 0 && !state.timeUp) {
+            state.timeUp = true;
+            endGameTimeUp();
+          }
+        }
+      }, 250);
+    }
+
+    // ---------------- QUESTION PANELS ------------------------ //
+
+    function openQuestionForPlayer(playerIndex, hurdleIndex) {
+      const player = state.players[playerIndex];
+      if (player.hasOpenQuestion) return;
+
+      const q = state.questionsByPlayer[playerIndex][hurdleIndex];
+      player.questionsSeen += 1;
+      player.hasOpenQuestion = true;
+
+      const panel = player.laneElements.questionPanel;
+      panel.classList.remove("hidden");
+      panel.innerHTML = "";
+
+      const card = document.createElement("div");
+      card.className = "modal";
+
+      const header = document.createElement("div");
+      header.className = "modal-header";
+      header.textContent = `${player.name} • Hurdle ${
+        hurdleIndex + 1
+      } of ${state.totalQuestions} • Difficulty: ${
+        q.difficulty[0].toUpperCase() + q.difficulty.slice(1)
+      } • Topic: ${q.topic}`;
+
+      const textEl = document.createElement("div");
+      textEl.className = "modal-question-text";
+      textEl.textContent = q.text;
+
+      const answersDiv = document.createElement("div");
+      answersDiv.className = "answers";
+
+      const qState = {
+        playerIndex,
+        hurdleIndex,
+        question: q,
+        firstAttempt: true,
+        selectedIndex: null,
+        answersDiv: answersDiv,
+        feedbackEl: null,
+      };
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          const buttons = answersDiv.querySelectorAll(".answer-btn");
+          buttons.forEach((b) =>
+            b.classList.remove("selected", "correct", "incorrect")
+          );
+          btn.classList.add("selected");
+          qState.selectedIndex = idx;
+        });
+        answersDiv.appendChild(btn);
+      });
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      feedback.textContent = "Pick the correct answer to clear the hurdle.";
+      qState.feedbackEl = feedback;
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.className = "confirm-btn";
+      confirmBtn.textContent = "Confirm";
+
+      const confirmRow = document.createElement("div");
+      confirmRow.className = "confirm-row";
+      confirmRow.appendChild(feedback);
+      confirmRow.appendChild(confirmBtn);
+
+      card.appendChild(header);
+      card.appendChild(textEl);
+      card.appendChild(answersDiv);
+      card.appendChild(confirmRow);
+
+      panel.appendChild(card);
+
+      state.activeQuestions[playerIndex] = qState;
+
+      confirmBtn.addEventListener("click", () =>
+        handleQuestionConfirm(playerIndex)
+      );
+    }
+
+    function handleQuestionConfirm(playerIndex) {
+      const qState = state.activeQuestions[playerIndex];
+      if (!qState) return;
+
+      const player = state.players[playerIndex];
+      const q = qState.question;
+      const selected = qState.selectedIndex;
+
+      if (selected == null) {
+        qState.feedbackEl.textContent = "Please select an answer first.";
+        qState.feedbackEl.classList.add("error");
+        return;
+      }
+
+      const buttons = qState.answersDiv.querySelectorAll(".answer-btn");
+
+      if (selected === q.correctIndex) {
+        // Mark only the chosen answer as correct
+        buttons.forEach((btn, idx) => {
+          btn.classList.remove("correct", "incorrect", "selected");
+          if (idx === selected) btn.classList.add("correct");
+        });
+
+        if (qState.firstAttempt) {
+          player.correctFirstTry += 1;
+        }
+        player.nextHurdleIndex += 1;
+        qState.feedbackEl.textContent = "Correct!";
+        qState.feedbackEl.classList.remove("error");
+
+        setTimeout(() => {
+          closeQuestionForPlayer(playerIndex);
+          updatePlayerUI(playerIndex);
+        }, 250);
+      } else {
+        // Wrong answer: don't reveal correct answer, allow retry
+        buttons.forEach((btn, idx) => {
+          btn.classList.remove("correct", "incorrect", "selected");
+          if (idx === selected) btn.classList.add("incorrect");
+        });
+
+        qState.firstAttempt = false;
+        qState.feedbackEl.textContent = "That's not correct. Try again!";
+        qState.feedbackEl.classList.add("error");
+      }
+    }
+
+    function closeQuestionForPlayer(playerIndex) {
+      const player = state.players[playerIndex];
+      const panel = player.laneElements.questionPanel;
+      panel.classList.add("hidden");
+      panel.innerHTML = "";
+      player.hasOpenQuestion = false;
+      state.activeQuestions[playerIndex] = null;
+    }
+
+    // ---------------- FINISH / RESULTS ------------------------ //
+
+    function finishPlayer(index) {
+      const player = state.players[index];
+      if (!player.finished) {
+        player.finished = true;
+        player.finishTimeMs = performance.now() - state.gameStartTime;
+      }
+      updatePlayerUI(index);
+      if (state.players.every((p) => p.finished)) {
+        endGameFinished();
+      }
+    }
+
+    function endGameFinished() {
+      if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+      showResults("finished");
+    }
+
+    function endGameTimeUp() {
+      if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+      showResults("time");
+    }
+
+    function computeAccuracy(player) {
+      if (!player.questionsSeen) return 0;
+      return (player.correctFirstTry / player.questionsSeen) * 100;
+    }
+
+    function renderStars(accuracy) {
+      const starsFilled = Math.round(accuracy / 20); // 0-5
+      let s = "";
+      for (let i = 0; i < 5; i++) {
+        s += i < starsFilled ? "★" : "☆";
+      }
+      return s;
+    }
+
+    function computeWinner() {
+      if (state.players.length === 1) return null;
+      let bestIndex = 0;
+      for (let i = 1; i < state.players.length; i++) {
+        const p = state.players[i];
+        const b = state.players[bestIndex];
+        if (p.progress > b.progress + 1e-6) {
+          bestIndex = i;
+        } else if (Math.abs(p.progress - b.progress) < 1e-6) {
+          const tP = p.finishTimeMs ?? Infinity;
+          const tB = b.finishTimeMs ?? Infinity;
+          if (tP < tB) bestIndex = i;
+        }
+      }
+      return state.players[bestIndex];
+    }
+
+    function showResults(reason) {
+      raceScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      resultsPlayers.innerHTML = "";
+      state.players.forEach((player) => {
+        const card = document.createElement("div");
+        card.className = "player-result-card";
+        const h = document.createElement("h3");
+        h.textContent = player.name;
+        card.appendChild(h);
+
+        const timeRow = document.createElement("div");
+        timeRow.className = "result-row";
+        const wasFinished = player.finishTimeMs != null;
+        const timeVal = wasFinished
+          ? formatTime(player.finishTimeMs / 1000)
+          : reason === "time"
+          ? formatTime(state.config.timeLimitSeconds)
+          : "--";
+        timeRow.innerHTML = `TIME <span class="value">${timeVal}</span>`;
+        card.appendChild(timeRow);
+
+        const acc = computeAccuracy(player);
+        const accRow = document.createElement("div");
+        accRow.className = "result-row";
+        accRow.innerHTML = `ACCURACY <span class="value">${Math.round(
+          acc
+        )}%</span>`;
+        card.appendChild(accRow);
+
+        const starRow = document.createElement("div");
+        starRow.className = "stars";
+        starRow.textContent = renderStars(acc);
+        card.appendChild(starRow);
+
+        resultsPlayers.appendChild(card);
+      });
+
+      if (state.players.length === 1) {
+        resultsWinner.textContent =
+          reason === "time"
+            ? "Time up! See if you can finish next round."
+            : "Nice run!";
+      } else {
+        const winner = computeWinner();
+        const bestProgress = winner.progress;
+        const tied = state.players.filter(
+          (p) => Math.abs(p.progress - bestProgress) < 1e-6
+        );
+        if (tied.length > 1) {
+          resultsWinner.textContent = "It's a tie!";
+        } else {
+          resultsWinner.textContent = `Winner: ${winner.name}`;
+        }
+      }
+    }
+
+    playAgainBtn.addEventListener("click", () => {
+      resultsScreen.classList.add("hidden");
+      configScreen.classList.remove("hidden");
+      lanesWrapper.innerHTML = "";
+      if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+    });
+  </script>
+</body>
+</html>
